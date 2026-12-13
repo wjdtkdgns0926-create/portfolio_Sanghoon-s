@@ -1,0 +1,26 @@
+{
+  "name": "portfolio-sanghoon-s",
+  "version": "1.0.0",
+  "description": "정상훈 · Da향 자기소개 + 패스키 비공개 영역",
+  "scripts": {
+    "dev": "node tests/dev-server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wjdtkdgns0926-create/portfolio_sanghoon-s.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wjdtkdgns0926-create/portfolio_sanghoon-s/issues"
+  },
+  "homepage": "https://github.com/wjdtkdgns0926-create/portfolio_sanghoon-s#readme",
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.0",
+    "pg": "^8.23.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
+}

@@ -1,0 +1,67 @@
+/* ===== 과제 8: 공개/비공개 경계와 비공개 영역 (1번 style.css는 건드리지 않음) ===== */
+#private [hidden], .private-off[hidden] { display: none !important; }
+.nav-private { border: 1px dashed #5a5a5a; }
+
+.boundary {
+  background: repeating-linear-gradient(-45deg, var(--lime) 0 14px, var(--black) 14px 28px);
+  padding: 10px 0;
+}
+.boundary-inner { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.boundary-inner span {
+  background: var(--black); color: var(--white); font-weight: 800; font-size: 14px;
+  padding: 6px 12px; border-radius: 999px;
+}
+.boundary-private { background: var(--white) !important; color: var(--black) !important; }
+
+.private { background: #14141f; color: var(--white); padding: 72px 0 88px; border-bottom: 1px solid var(--line); }
+.private-kicker { color: var(--lime); }
+.private-lead { color: var(--muted-dark); max-width: 720px; margin-bottom: 20px; }
+.private-lead strong { color: var(--white); }
+.private-msg { min-height: 1.6em; margin-bottom: 12px; font-weight: 700; }
+.private-msg.err { color: #ffb4a8; }
+.private-msg.ok { color: var(--lime); }
+.private-off { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; color: var(--muted-dark); }
+.private-off a { color: var(--lime); }
+
+.private-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pk-box {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+}
+.pk-box h3 { font-size: 20px; }
+.pk-box p { color: var(--muted-dark); font-size: 15px; }
+.pk-box label { font-size: 14px; font-weight: 700; }
+.pk-box input, .pk-box select, .pk-box textarea {
+  width: 100%; font: inherit; color: var(--white); background: #0f0f16;
+  border: 1px solid #4a4a55; border-radius: 10px; padding: 10px 12px;
+}
+.pk-box textarea { resize: vertical; }
+.hint { color: var(--muted-dark); font-size: 13px; font-weight: 400; }
+
+.pk-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.btn-ghost-light { background: transparent; color: var(--white); border-color: #8a8a95; }
+.btn-ghost-light:hover { border-color: var(--white); }
+.pk-sub { font-size: 20px; margin: 28px 0 12px; }
+
+.pk-items, .pk-keys { display: grid; gap: 12px; margin-bottom: 16px; }
+.pk-items li, .pk-keys li {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+}
+.pk-items .tag {
+  display: inline-block; font-size: 12px; font-weight: 800; color: var(--black); background: var(--lime);
+  border-radius: 999px; padding: 2px 8px; margin-right: 6px;
+}
+.pk-items h4, .pk-keys h4 { margin: 0 0 4px; font-size: 16px; display: inline; }
+.pk-items p { color: #d8d8de; margin-top: 6px; white-space: pre-wrap; }
+.pk-keys .meta { color: var(--muted-dark); font-size: 14px; margin-top: 4px; }
+.pk-row-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.btn-small { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--white); border: 1px solid #6a6a75; }
+.btn-small:hover { border-color: var(--white); }
+.btn-small.danger { color: #ffb4a8; border-color: #8a4a40; }
+.pk-add { margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .private-grid { grid-template-columns: 1fr; }
+  .private { padding: 56px 0 64px; }
+}
