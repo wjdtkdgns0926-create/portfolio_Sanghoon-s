@@ -106,6 +106,10 @@ async function login(c, auth, credId, label, log = true) {
   out();
   await signup(B, authB, 't08_check_b', 'B 첫 패스키');
   out();
+  out('### C36 두 계정에 서로 다른 비공개 내용 넣기');
+  await A.req('A 계정에만 있는 메모 추가', 'POST', '/api/private', { kind: 'project', title: 'A만의 메모: 보안 공부 계획', body: '[가상 내용] A 계정에서만 보이는 메모' });
+  await B.req('B 계정에만 있는 메모 추가', 'POST', '/api/private', { kind: 'retro', title: 'B만의 메모: 게임 기획 회고', body: '[가상 내용] B 계정에서만 보이는 메모' });
+  out();
 
   out('## 카드 3. 패스키 로그인');
   const lo1 = await anon.req('C27·C28 로그인 옵션 1번째', 'POST', '/api/login/options');
@@ -118,7 +122,7 @@ async function login(c, auth, credId, label, log = true) {
   await anon.req('C31 방금 성공한 로그인 응답(같은 챌린지)을 그대로 다시 보냄', 'POST', '/api/login/verify', { response: good.a });
   out();
   const before = A.cookie;
-  await A.req('C33 로그아웃 전 비공개 자료', 'GET', '/api/private');
+  await A.req('C33 로그아웃 전 비공개 자료 (A만의 메모가 보임)', 'GET', '/api/private');
   await A.req('C33 로그아웃', 'POST', '/api/logout');
   await A.req('C33 로그아웃 뒤 같은 쿠키 값으로 같은 요청', 'GET', '/api/private', undefined, {}, { rawCookie: before });
   await login(A, authA1, undefined, 'A 다시', false);
@@ -146,12 +150,12 @@ async function login(c, auth, credId, label, log = true) {
   out(`- A 자료(그 계정으로 확인): ${summary(aItems)}`);
   out(`- B 자료(그 계정으로 확인): ${summary(bItems)}, B 패스키 ${bMe.passkeys.length}개`);
   out('### A 쿠키로 B 자료');
-  await A.req('C37 A→B 비공개 항목 읽기', 'GET', `/api/private/${bItems[0].id}`);
+  await A.req('C37 A→B 비공개 항목 읽기 (B만의 메모)', 'GET', `/api/private/${bItems[bItems.length - 1].id}`);
   await A.req('C37 A→B 비공개 항목 지우기', 'DELETE', `/api/private/${bItems[1].id}`);
   await A.req('C37 A→B 패스키 지우기', 'DELETE', `/api/passkeys/${bMe.passkeys[0].id}`);
   await A.req('C37 A→B 패스키 이름 바꾸기', 'PATCH', `/api/passkeys/${bMe.passkeys[0].id}`, { name: '가로채기' });
   out('### B 쿠키로 A 자료');
-  await B.req('C38 B→A 비공개 항목 읽기', 'GET', `/api/private/${aItems[0].id}`);
+  await B.req('C38 B→A 비공개 항목 읽기 (A만의 메모)', 'GET', `/api/private/${aItems[aItems.length - 1].id}`);
   await B.req('C38 B→A 비공개 항목 지우기', 'DELETE', `/api/private/${aItems[1].id}`);
   out('### 주소·헤더·본문에 다른 계정을 적어 보냄');
   await A.req('C40 A 쿠키 + 주소 ?user_id=B + 헤더 x-user-id: B', 'GET', `/api/private?user_id=${bMe.user.id}&username=t08_check_b`, undefined, { 'x-user-id': bMe.user.id, 'x-username': 't08_check_b' });
